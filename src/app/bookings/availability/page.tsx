@@ -173,8 +173,8 @@ export default function AvailabilityAndPricingPage() {
     setActiveTab(tab);
   };
 
-  const bookingHandle = creator.username || "aisha";
-  const bookingUrlDisplay = `creator.link/${bookingHandle === "aanya" ? "aisha" : bookingHandle}`;
+  const bookingHandle = creator.username || "aanya";
+  const bookingUrlDisplay = `creator.link/${bookingHandle}`;
 
   const handleCopyBookingUrl = async () => {
     try {
@@ -536,7 +536,7 @@ export default function AvailabilityAndPricingPage() {
             </section>
 
             {/* Right Column: Unavailable days + Booking rules + Barter collabs */}
-            <aside className="space-y-4">
+            <aside className="space-y-4 pb-16">
               {/* Unavailable days */}
               <div className="rounded-[16px] border border-[#E4E4E7] bg-white p-5">
                 <h2 className="text-[15px] font-semibold text-[#18171D]">
@@ -748,6 +748,7 @@ export default function AvailabilityAndPricingPage() {
                     <input
                       type="number"
                       min={100}
+                      max={500000}
                       step={100}
                       value={tier.priceInr}
                       onChange={(e) => {
@@ -770,7 +771,7 @@ export default function AvailabilityAndPricingPage() {
       </div>
 
       {/* Floating Bottom-Right Booking Page Pill */}
-      <div className="fixed right-4 bottom-4 z-30 flex items-center gap-2.5 rounded-full border border-[#E4E4E7] bg-white px-4 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
+      <div className="fixed right-5 bottom-4 z-30 flex items-center gap-2.5 rounded-full border border-[#E4E4E7] bg-white/95 px-4 py-2 backdrop-blur-xs shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
         <div className="hidden text-[12px] sm:block">
           <span className="text-[#71717A]">Your booking page </span>
           <span className="font-semibold text-[#18171D]">

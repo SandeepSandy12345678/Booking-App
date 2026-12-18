@@ -98,7 +98,7 @@ export function UnavailableDaysModal({
         role="dialog"
         aria-modal="true"
         aria-label="Add unavailable days"
-        className="max-h-[92vh] w-full max-w-[500px] overflow-y-auto rounded-[18px] bg-white p-6 sm:p-7 shadow-[0_8px_24px_rgba(0,0,0,0.20)] animate-modal-in"
+        className="max-h-[92vh] w-full max-w-[490px] overflow-y-auto rounded-[18px] bg-white p-5 sm:p-6 shadow-[0_8px_24px_rgba(0,0,0,0.20)] animate-modal-in"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -121,7 +121,7 @@ export function UnavailableDaysModal({
         </div>
 
         {/* Calendar Card */}
-        <div className="mt-5 rounded-[14px] border border-[#E4E4E7] p-4">
+        <div className="mt-4 rounded-[14px] border border-[#E4E4E7] p-3.5">
           <div className="flex items-center justify-between">
             <button
               type="button"
@@ -172,7 +172,7 @@ export function UnavailableDaysModal({
                   type="button"
                   disabled={isExisting}
                   onClick={() => handleDayClick(day)}
-                  className={`flex h-9 w-full items-center justify-center rounded-[8px] text-[13px] font-medium transition-colors ${
+                  className={`flex h-8 w-full items-center justify-center rounded-[7px] text-[12px] font-medium transition-colors ${
                     isExisting
                       ? "cursor-not-allowed bg-[#F4F4F5] text-[#9CA3AF] line-through"
                       : isStartOrEnd
@@ -202,10 +202,10 @@ export function UnavailableDaysModal({
         </div>
 
         {/* Optional Note */}
-        <div className="mt-4">
+        <div className="mt-3">
           <label
             htmlFor="unavail-note"
-            className="block text-[13px] font-medium text-[#18171D]"
+            className="block text-[12px] font-medium text-[#18171D]"
           >
             Note for yourself (optional)
           </label>
@@ -215,26 +215,26 @@ export function UnavailableDaysModal({
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="e.g. Travelling, Goa shoot"
-            className="mt-1.5 h-10 w-full rounded-[10px] border border-[#E4E4E7] bg-white px-3 text-[13px] text-[#18171D] outline-none focus:border-[#18171D]"
+            className="mt-1 h-9 w-full rounded-[10px] border border-[#E4E4E7] bg-white px-3 text-[13px] text-[#18171D] outline-none focus:border-[#18171D]"
           />
         </div>
 
         {/* Amber Warning Box for Booked Calls */}
         {conflictingCalls.length > 0 && (
-          <div className="mt-4 rounded-[12px] border border-[#FDE68A] bg-[#FFF7ED] p-3.5">
-            <div className="flex items-center gap-2 text-[13px] font-semibold text-[#B45309]">
+          <div className="mt-3 rounded-[12px] border border-[#FDE68A] bg-[#FFF7ED] p-3">
+            <div className="flex items-center gap-2 text-[12px] font-semibold text-[#B45309]">
               <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>
                 {conflictingCalls.length} booked call
                 {conflictingCalls.length > 1 ? "s" : ""} fall on these days
               </span>
             </div>
-            <ul className="mt-2 space-y-1 text-[12px] font-medium text-[#92400E]">
+            <ul className="mt-1.5 space-y-0.5 text-[12px] font-medium text-[#92400E]">
               {conflictingCalls.map((c) => (
                 <li key={c.day}>{c.summary}</li>
               ))}
             </ul>
-            <p className="mt-2 text-[11px] leading-[1.45] text-[#92400E]">
+            <p className="mt-1.5 text-[11px] leading-[1.4] text-[#92400E]">
               These calls stay booked. If you can&apos;t make one, cancel it
               from Upcoming — they&apos;ll get your booking link to pick another
               time.
@@ -243,7 +243,7 @@ export function UnavailableDaysModal({
         )}
 
         {/* Footer */}
-        <div className="mt-6 flex items-center justify-end gap-2.5">
+        <div className="mt-4 flex items-center justify-end gap-2.5">
           <button
             type="button"
             onClick={onClose}

@@ -61,6 +61,8 @@ export default function BookingsPage() {
   const [showAiSummary, setShowAiSummary] = useState(false);
 
   const visibleRequests = requests.filter((req) => req.segment === segment);
+  const fanRequestsCount = requests.filter((r) => r.segment === "fans").length;
+  const brandRequestsCount = requests.filter((r) => r.segment === "brands").length;
   const nextCall = upcomingCalls[0] ?? null;
 
   const handleAccept = (req: CallRequest) => {
@@ -552,10 +554,11 @@ export default function BookingsPage() {
                       </p>
                       <div className="mt-1 flex items-baseline justify-between">
                         <span className="text-[20px] font-semibold text-[#18171D]">
-                          03
+                          {String(requests.length).padStart(2, "0")}
                         </span>
                         <span className="text-[11px] text-[#6B7280]">
-                          2 from fans · 2 from brands
+                          {fanRequestsCount} from fans · {brandRequestsCount}{" "}
+                          from brands
                         </span>
                       </div>
                     </div>
@@ -565,7 +568,7 @@ export default function BookingsPage() {
                       </p>
                       <div className="mt-1 flex items-baseline justify-between">
                         <span className="text-[20px] font-semibold text-[#18171D]">
-                          05
+                          {String(upcomingCalls.length).padStart(2, "0")}
                         </span>
                         <span className="text-[11px] text-[#6B7280]">
                           Next: Today, 4:00 PM
