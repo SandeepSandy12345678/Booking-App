@@ -51,48 +51,29 @@ const MORE_ITEMS: NavItem[] = [
   { label: "Learn & Earn", href: "/home#learn", icon: GraduationCap },
 ];
 
-export function AppShell({ children, onBeforeNavigate }: AppShellProps) {
-  const pathname = usePathname();
-  const router = useRouter();
-  const { creator } = useAppState();
-  const [mobileOpen, setMobileOpen] = useState(false);
+interface SidebarBodyProps {
+  initials: string;
+  username: string;
+  isItemActive: (item: NavItem) => boolean;
+  onLinkClick: (e: React.MouseEvent<HTMLAnchorElement>, href: string) => void;
+  onCloseMobile: () => void;
+}
 
-  const initials =
-    ((creator.firstName?.[0] ?? "A") + (creator.lastName?.[0] ?? "K")).toUpperCase();
-
-  const handleLinkClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    setMobileOpen(false);
-    if (onBeforeNavigate && !onBeforeNavigate(href)) {
-      e.preventDefault();
-      return;
-    }
-    if (href.startsWith("/")) {
-      e.preventDefault();
-      router.push(href);
-    }
-  };
-
-  const isItemActive = (item: NavItem) => {
-    if (item.href === "/bookings" && item.matchPrefix) {
-      return pathname.startsWith("/bookings");
-    }
-    if (item.href === "/home") {
-      return pathname === "/home";
-    }
-    return false;
-  };
-
-  const SidebarBody = () => (
+function SidebarBody({
+  initials,
+  username,
+  isItemActive,
+  onLinkClick,
+  onCloseMobile,
+}: SidebarBodyProps) {
+  return (
     <div className="flex h-full flex-col justify-between bg-[#FAFAFB] px-3 py-4">
       <div className="space-y-5">
         {/* Brand Logo */}
         <div className="flex items-center justify-between px-2 pt-1">
           <Link
             href="/"
-            onClick={(e) => handleLinkClick(e, "/")}
+            onClick={(e) => onLinkClick(e, "/")}
             className="flex items-center gap-2.5"
           >
             <div className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-[#18171D] text-[12px] font-bold text-white">
@@ -104,7 +85,7 @@ export function AppShell({ children, onBeforeNavigate }: AppShellProps) {
           </Link>
           <button
             type="button"
-            onClick={() => setMobileOpen(false)}
+            onClick={onCloseMobile}
             aria-label="Close sidebar"
             className="rounded-md p-1 text-[#6B7280] hover:bg-[#EAEAEF] lg:hidden"
           >
@@ -119,7 +100,7 @@ export function AppShell({ children, onBeforeNavigate }: AppShellProps) {
           </p>
           <Link
             href="/onboarding/website"
-            onClick={(e) => handleLinkClick(e, "/onboarding/website")}
+            onClick={(e) => onLinkClick(e, "/onboarding/website")}
             className="mt-2 flex items-center justify-between rounded-[10px] border border-[#E4E4E7] bg-white px-2.5 py-2 transition-colors hover:border-[#D4D4D8]"
           >
             <div className="flex min-w-0 items-center gap-2.5">
@@ -127,7 +108,7 @@ export function AppShell({ children, onBeforeNavigate }: AppShellProps) {
                 {initials}
               </div>
               <span className="truncate text-[12px] font-medium text-[#18171D]">
-                creators.app/{creator.username || "aanya"}
+                creators.app/{username || "aanya"}
               </span>
             </div>
             <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#71717A]" />
@@ -147,7 +128,7 @@ export function AppShell({ children, onBeforeNavigate }: AppShellProps) {
                 <Link
                   key={item.label}
                   href={item.href}
-                  onClick={(e) => handleLinkClick(e, item.href)}
+                  onClick={(e) => onLinkClick(e, item.href)}
                   className={`flex items-center justify-between rounded-[10px] px-2.5 py-2 text-[13px] transition-colors ${
                     active
                       ? "border border-[#E4E4E7] bg-white font-semibold text-[#18171D] shadow-2xs"
@@ -179,7 +160,7 @@ export function AppShell({ children, onBeforeNavigate }: AppShellProps) {
                 <Link
                   key={item.label}
                   href={item.href}
-                  onClick={(e) => handleLinkClick(e, item.href)}
+                  onClick={(e) => onLinkClick(e, item.href)}
                   className="flex items-center justify-between rounded-[10px] px-2.5 py-2 text-[13px] font-medium text-[#6B7280] transition-colors hover:bg-[#F1F1F4] hover:text-[#18171D]"
                 >
                   <span className="flex items-center gap-2.5">
@@ -209,7 +190,7 @@ export function AppShell({ children, onBeforeNavigate }: AppShellProps) {
                 <Link
                   key={item.label}
                   href={item.href}
-                  onClick={(e) => handleLinkClick(e, item.href)}
+                  onClick={(e) => onLinkClick(e, item.href)}
                   className="flex items-center justify-between rounded-[10px] px-2.5 py-2 text-[13px] font-medium text-[#6B7280] transition-colors hover:bg-[#F1F1F4] hover:text-[#18171D]"
                 >
                   <span className="flex items-center gap-2.5">
@@ -247,12 +228,53 @@ export function AppShell({ children, onBeforeNavigate }: AppShellProps) {
       </div>
     </div>
   );
+}
+
+export function AppShell({ children, onBeforeNavigate }: AppShellProps) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { creator } = useAppState();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const initials =
+    ((creator.firstName?.[0] ?? "A") + (creator.lastName?.[0] ?? "K")).toUpperCase();
+
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    setMobileOpen(false);
+    if (onBeforeNavigate && !onBeforeNavigate(href)) {
+      e.preventDefault();
+      return;
+    }
+    if (href.startsWith("/")) {
+      e.preventDefault();
+      router.push(href);
+    }
+  };
+
+  const isItemActive = (item: NavItem) => {
+    if (item.href === "/bookings" && item.matchPrefix) {
+      return pathname.startsWith("/bookings");
+    }
+    if (item.href === "/home") {
+      return pathname === "/home";
+    }
+    return false;
+  };
 
   return (
     <div className="min-h-screen bg-white text-[#18171D] lg:flex">
       {/* Desktop Persistent Sidebar */}
       <aside className="hidden w-[236px] shrink-0 border-r border-[#E4E4E7] bg-[#FAFAFB] lg:sticky lg:top-0 lg:block lg:h-screen">
-        <SidebarBody />
+        <SidebarBody
+          initials={initials}
+          username={creator.username}
+          isItemActive={isItemActive}
+          onLinkClick={handleLinkClick}
+          onCloseMobile={() => setMobileOpen(false)}
+        />
       </aside>
 
       {/* Mobile Header */}
@@ -292,7 +314,13 @@ export function AppShell({ children, onBeforeNavigate }: AppShellProps) {
             className="fixed inset-0 bg-black/35 backdrop-blur-[1px]"
           />
           <aside className="relative z-10 h-full w-[256px] border-r border-[#E4E4E7] bg-[#FAFAFB] shadow-xl">
-            <SidebarBody />
+            <SidebarBody
+              initials={initials}
+              username={creator.username}
+              isItemActive={isItemActive}
+              onLinkClick={handleLinkClick}
+              onCloseMobile={() => setMobileOpen(false)}
+            />
           </aside>
         </div>
       )}
