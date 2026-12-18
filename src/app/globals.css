@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #ffffff;
+  --bg-subtle: #f4f4f5;
+  --bg-surface: #f7f7f8;
+  --bg-dark: #18171d;
+  --bg-hero-dark: #0d0d10;
+  --text-primary: #18171d;
+  --text-heading-auth: #353241;
+  --text-secondary: #6b7280;
+  --text-muted: #71717a;
+  --border-default: #e4e4e7;
+  --border-soft: #e5e7eb;
+  --brand-purple: #592eff;
+  --brand-orange: #ff4d00;
+  --brand-red: #ef2323;
+  --error-red: #db332e;
+  --danger-red: #d94848;
+  --success-green: #2e9260;
+  --success-green-dark: #12633a;
+  --warning-bg: #fff7ed;
+  --warning-pill: #fef3c7;
+  --warning-text: #b45309;
+  --shadow-modal: 0px 8px 24px 0px rgba(0, 0, 0, 0.2);
+}
+
+@theme inline {
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-geist-sans), var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-inter: var(--font-inter), system-ui, sans-serif;
+  --font-figtree: var(--font-figtree), system-ui, sans-serif;
+  --font-dm-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-urbanist: var(--font-urbanist), system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: #ffffff;
+  color: #18171d;
+  font-family: var(--font-geist-sans), var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 150ms ease-out forwards;
+}
+
+.animate-modal-in {
+  animation: modalIn 170ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-right {
+  animation: slideInRight 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-toast-up {
+  animation: slideInUp 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
