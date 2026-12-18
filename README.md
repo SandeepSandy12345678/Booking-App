@@ -2,6 +2,9 @@
 
 Frontend implementation of the **Creators.app** creator registration, website customizer, and 1:1 call bookings flows built with Next.js (App Router), TypeScript, and Tailwind CSS.
 
+- **Live Demo:** https://bookingappinterview.vercel.app
+- **Repository:** https://github.com/SandeepSandy12345678/Booking-App
+
 ## Implemented Flows
 
 ### 1. Creator Registration & Login (`/`, `/onboarding/website`)
