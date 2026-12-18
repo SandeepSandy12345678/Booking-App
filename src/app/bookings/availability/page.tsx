@@ -752,17 +752,29 @@ export default function AvailabilityAndPricingPage() {
                       step={100}
                       value={tier.priceInr}
                       onChange={(e) => {
-                        const val = Number(e.target.value) || 0;
+                        const raw = Number(e.target.value);
+                        const clamped = Number.isNaN(raw)
+                          ? 0
+                          : Math.min(500000, Math.max(0, raw));
                         setPricingTiers((prev) =>
                           prev.map((t) =>
-                            t.id === tier.id ? { ...t, priceInr: val } : t
+                            t.id === tier.id ? { ...t, priceInr: clamped } : t
                           )
                         );
                         setIsDirty(true);
                       }}
-                      className="h-10 w-full rounded-[10px] border border-[#E4E4E7] bg-white pr-3 pl-7 text-[14px] font-semibold text-[#18171D] outline-none focus:border-[#18171D]"
+                      className={`h-10 w-full rounded-[10px] border bg-white pr-3 pl-7 text-[14px] font-semibold text-[#18171D] outline-none ${
+                        tier.priceInr < 100
+                          ? "border-[#DB332E] focus:border-[#DB332E]"
+                          : "border-[#E4E4E7] focus:border-[#18171D]"
+                      }`}
                     />
                   </div>
+                  {tier.priceInr < 100 && (
+                    <p className="mt-1 text-[11px] text-[#DB332E]">
+                      Minimum price is ₹100 (max ₹5,00,000).
+                    </p>
+                  )}
                 </div>
               </div>
             ))}

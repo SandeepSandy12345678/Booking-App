@@ -212,6 +212,7 @@ export function UnavailableDaysModal({
           <input
             id="unavail-note"
             type="text"
+            maxLength={80}
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="e.g. Travelling, Goa shoot"

@@ -30,13 +30,24 @@ const SAMPLE_AVATAR_SVG =
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE4D6"/><stop offset="100%" stop-color="#D8CEFF"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><circle cx="100" cy="78" r="34" fill="#353241"/><path d="M40 182c6-38 30-56 60-56s54 18 60 56" fill="#353241"/></svg>`
   );
 
+const MAX_EMAIL_LENGTH = 254;
+const MAX_PHONE_INPUT_LENGTH = 16;
+const MAX_PASSWORD_LENGTH = 128;
+const MAX_NAME_LENGTH = 40;
+const MAX_USERNAME_LENGTH = 30;
+
 function isValidEmail(val: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
+  const trimmed = val.trim();
+  if (trimmed.length === 0 || trimmed.length > MAX_EMAIL_LENGTH) return false;
+  const [localPart] = trimmed.split("@");
+  if (!localPart || localPart.length > 64) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
 }
 
 function isStrongPassword(val: string) {
   return (
     val.length >= 8 &&
+    val.length <= MAX_PASSWORD_LENGTH &&
     /[A-Za-z]/.test(val) &&
     /[0-9]/.test(val) &&
     /[^A-Za-z0-9]/.test(val)
@@ -121,8 +132,8 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
     e.preventDefault();
     resetErrors();
     const digits = phone.replace(/\D/g, "");
-    if (digits.length < 10) {
-      setPhoneError("Please enter a valid mobile number.");
+    if (digits.length < 10 || digits.length > 15) {
+      setPhoneError("Please enter a valid mobile number (10–15 digits).");
       return;
     }
     setOtpDigits(["", "", "", "", "", ""]);
@@ -220,7 +231,10 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
   };
 
   const handleUsernameChange = (val: string) => {
-    const clean = val.toLowerCase().replace(/[^a-z0-9._]/g, "");
+    const clean = val
+      .toLowerCase()
+      .replace(/[^a-z0-9._]/g, "")
+      .slice(0, MAX_USERNAME_LENGTH);
     setUsername(clean);
     if (TAKEN_USERNAMES.has(clean)) {
       setUsernameError("This username is already taken");
@@ -234,7 +248,12 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
     setPhotoError(null);
     setUsernameError(null);
 
-    if (TAKEN_USERNAMES.has(username.trim().toLowerCase())) {
+    const trimmedUser = username.trim().toLowerCase();
+    if (trimmedUser.length < 3) {
+      setUsernameError("Username must be at least 3 characters.");
+      return;
+    }
+    if (TAKEN_USERNAMES.has(trimmedUser)) {
       setUsernameError("This username is already taken");
       return;
     }
@@ -351,6 +370,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
                   id="auth-email"
                   type="text"
                   inputMode="email"
+                  maxLength={MAX_EMAIL_LENGTH}
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
@@ -408,9 +428,11 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
                 <input
                   id="auth-phone"
                   type="tel"
+                  maxLength={MAX_PHONE_INPUT_LENGTH}
                   value={phone}
                   onChange={(e) => {
-                    setPhone(e.target.value);
+                    const sanitized = e.target.value.replace(/[^0-9+\-\s()]/g, "");
+                    setPhone(sanitized);
                     if (phoneError) setPhoneError(null);
                   }}
                   placeholder="+91 00000 00000"
@@ -519,6 +541,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
             <div className="relative mt-5">
               <input
                 type={showPassword ? "text" : "password"}
+                maxLength={MAX_PASSWORD_LENGTH}
                 value={password}
                 onChange={(e) => {
                   setPassword(e.target.value);
@@ -689,6 +712,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
             <div className="relative mt-5">
               <input
                 type={showPassword ? "text" : "password"}
+                maxLength={MAX_PASSWORD_LENGTH}
                 value={password}
                 onChange={(e) => {
                   const nextVal = e.target.value;
@@ -905,6 +929,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
                 <input
                   id="profile-first-name"
                   type="text"
+                  maxLength={MAX_NAME_LENGTH}
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder="First name"
@@ -921,6 +946,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
                 <input
                   id="profile-last-name"
                   type="text"
+                  maxLength={MAX_NAME_LENGTH}
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   placeholder="Last name"
@@ -940,6 +966,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
               <input
                 id="profile-username"
                 type="text"
+                maxLength={MAX_USERNAME_LENGTH}
                 value={username}
                 onChange={(e) => handleUsernameChange(e.target.value)}
                 placeholder="Choose a username"
