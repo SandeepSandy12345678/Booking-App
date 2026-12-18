@@ -4,32 +4,17 @@ import { ArrowUpRight, Calendar, Heart, Sparkles, Video } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
-interface FirstTimeBookingsViewProps {
-  onSwitchToActive: () => void;
-}
-
-export function FirstTimeBookingsView({
-  onSwitchToActive,
-}: FirstTimeBookingsViewProps) {
+export function FirstTimeBookingsView() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-[24px] font-semibold tracking-[-0.02em] text-[#18171D]">
-            Bookings
-          </h1>
-          <p className="mt-1 text-[14px] text-[#6B7280]">
-            Get booked for 1:1 calls by fans and brands.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onSwitchToActive}
-          className="inline-flex h-9 items-center justify-center rounded-[10px] border border-[#E4E4E7] bg-white px-3.5 text-[12px] font-medium text-[#353241] transition-colors hover:bg-[#F7F7F8]"
-        >
-          Preview active calls (C1)
-        </button>
+      <div>
+        <h1 className="text-[24px] font-semibold tracking-[-0.02em] text-[#18171D]">
+          Bookings
+        </h1>
+        <p className="mt-1 text-[14px] text-[#6B7280]">
+          Get booked for 1:1 calls by fans and brands.
+        </p>
       </div>
 
       {/* Dark Hero Banner */}

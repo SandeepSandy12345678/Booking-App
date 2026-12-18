@@ -68,7 +68,7 @@ export default function DashboardHomePage() {
           </div>
         </div>
 
-        {/* Global Call Notification Demo Triggers (C51 & C51b) */}
+        {/* Upcoming Call Reminder Banner */}
         <section className="mt-7 rounded-[16px] border border-[#E4E4E7] bg-[#FAFAFB] p-5 sm:p-6">
           <div className="flex items-start gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[#E4E4E7] bg-white">
@@ -76,11 +76,10 @@ export default function DashboardHomePage() {
             </div>
             <div>
               <h2 className="text-[15px] font-semibold text-[#18171D]">
-                Global Call Notifications (C51 &amp; C51b)
+                Upcoming call with Kabir Singh
               </h2>
               <p className="mt-1 text-[13px] text-[#6B7280]">
-                Preview how live call reminders float over any dashboard page
-                when a booked session is about to start or goes live.
+                Today · 4:00 – 4:30 PM · Video call · ₹1,500
               </p>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <button
@@ -89,7 +88,7 @@ export default function DashboardHomePage() {
                   className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-[#E4E4E7] bg-white px-4 text-[13px] font-medium text-[#18171D] transition-colors hover:bg-[#F4F4F5]"
                 >
                   <Calendar className="h-4 w-4 text-[#6B7280]" />
-                  Trigger C51 (10 min before)
+                  Show 10-min reminder
                 </button>
                 <button
                   type="button"
@@ -97,7 +96,7 @@ export default function DashboardHomePage() {
                   className="inline-flex h-10 items-center gap-2 rounded-[10px] bg-[#D94848] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#c33c3c]"
                 >
                   <Sparkles className="h-4 w-4" />
-                  Trigger C51b (Call started)
+                  Join live call
                 </button>
                 <Link
                   href="/bookings"

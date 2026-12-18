@@ -34,7 +34,6 @@ const KPI_CARDS = [
 export default function BookingsPage() {
   const {
     hasCompletedBookingsSetup,
-    setHasCompletedBookingsSetup,
     requests,
     acceptRequest,
     declineRequest,
@@ -46,7 +45,6 @@ export default function BookingsPage() {
     cancelUpcomingCall,
     cancelAllUpcomingCalls,
     restoreDemoData,
-    setGlobalNotification,
   } = useAppState();
 
   const [segment, setSegment] = useState<CallerSegment>("fans");
@@ -80,9 +78,7 @@ export default function BookingsPage() {
     <AppShell>
       <div className="mx-auto max-w-[1180px] px-4 py-6 sm:px-8 sm:py-8">
         {!hasCompletedBookingsSetup ? (
-          <FirstTimeBookingsView
-            onSwitchToActive={() => setHasCompletedBookingsSetup(true)}
-          />
+          <FirstTimeBookingsView />
         ) : (
           <div className="space-y-6">
             {/* Page Header */}
@@ -97,22 +93,13 @@ export default function BookingsPage() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setHasCompletedBookingsSetup(false)}
-                  className="inline-flex h-10 items-center rounded-[10px] border border-[#E4E4E7] bg-white px-3.5 text-[12px] font-medium text-[#6B7280] transition-colors hover:bg-[#F7F7F8] hover:text-[#18171D]"
-                >
-                  First-time intro (C0)
-                </button>
-                <Link
-                  href="/bookings/availability"
-                  className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-[#E4E4E7] bg-white px-4 text-[13px] font-medium text-[#18171D] transition-colors hover:bg-[#F7F7F8]"
-                >
-                  <Calendar className="h-4 w-4 text-[#353241]" strokeWidth={1.75} />
-                  <span>Manage availability &amp; Pricing</span>
-                </Link>
-              </div>
+              <Link
+                href="/bookings/availability"
+                className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-[#E4E4E7] bg-white px-4 text-[13px] font-medium text-[#18171D] transition-colors hover:bg-[#F7F7F8]"
+              >
+                <Calendar className="h-4 w-4 text-[#353241]" strokeWidth={1.75} />
+                <span>Manage availability &amp; Pricing</span>
+              </Link>
             </div>
 
             {/* 4 KPI Stat Cards */}
@@ -472,7 +459,7 @@ export default function BookingsPage() {
                               </button>
 
                               {openMenuId === call.id && (
-                                <div className="absolute top-9 right-0 z-20 w-52 rounded-[12px] border border-[#E4E4E7] bg-white p-1.5 shadow-lg">
+                                <div className="absolute top-9 right-0 z-20 w-48 rounded-[12px] border border-[#E4E4E7] bg-white p-1.5 shadow-lg">
                                   <button
                                     type="button"
                                     onClick={() => {
@@ -484,7 +471,7 @@ export default function BookingsPage() {
                                     }}
                                     className="w-full rounded-[8px] px-3 py-2 text-left text-[12px] font-medium text-[#18171D] hover:bg-[#F4F4F5]"
                                   >
-                                    Simulate 8m before (C48)
+                                    Open join window
                                   </button>
                                   <button
                                     type="button"
@@ -494,7 +481,7 @@ export default function BookingsPage() {
                                     }}
                                     className="w-full rounded-[8px] px-3 py-2 text-left text-[12px] font-medium text-[#18171D] hover:bg-[#F4F4F5]"
                                   >
-                                    Simulate live now (C50)
+                                    Mark call live
                                   </button>
                                   <button
                                     type="button"
@@ -507,7 +494,7 @@ export default function BookingsPage() {
                                     }}
                                     className="w-full rounded-[8px] px-3 py-2 text-left text-[12px] font-medium text-[#6B7280] hover:bg-[#F4F4F5]"
                                   >
-                                    Reset to 2h 15m (C1)
+                                    Reset schedule time
                                   </button>
                                   <div className="my-1 h-px bg-[#F4F4F5]" />
                                   <button
@@ -674,35 +661,6 @@ export default function BookingsPage() {
                           </p>
                         </>
                       )}
-
-                      {/* Subtle Demo State Switcher inside Next Call Card */}
-                      <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-3">
-                        <span className="mr-1 text-[10px] tracking-wide text-[#71717A] uppercase">
-                          State:
-                        </span>
-                        {(
-                          [
-                            { id: "scheduled", label: "2h 15m" },
-                            { id: "join-window", label: "8m (C48)" },
-                            { id: "live", label: "Live (C50)" },
-                          ] as const
-                        ).map((st) => (
-                          <button
-                            key={st.id}
-                            type="button"
-                            onClick={() =>
-                              setUpcomingCallState(nextCall.id, st.id)
-                            }
-                            className={`rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${
-                              nextCall.status === st.id
-                                ? "bg-white text-[#18171D]"
-                                : "bg-white/10 text-[#D4D4D8] hover:bg-white/15"
-                            }`}
-                          >
-                            {st.label}
-                          </button>
-                        ))}
-                      </div>
                     </>
                   ) : (
                     <p className="mt-3 text-[13px] text-[#A1A1AA]">
@@ -748,29 +706,6 @@ export default function BookingsPage() {
                       </div>
                     </div>
                   )}
-                </div>
-
-                {/* C51 / C51b Global Toast Preview */}
-                <div className="rounded-[14px] border border-dashed border-[#E4E4E7] bg-[#FAFAFB] p-4">
-                  <p className="text-[11px] font-semibold tracking-[0.04em] text-[#71717A] uppercase">
-                    Global Notifications
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setGlobalNotification("upcoming-10m")}
-                      className="rounded-[8px] border border-[#E4E4E7] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#18171D] hover:bg-[#F4F4F5]"
-                    >
-                      C51 (10m toast)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setGlobalNotification("live-now")}
-                      className="rounded-[8px] border border-[#FECACA] bg-[#FEF2F2] px-2.5 py-1.5 text-[11px] font-medium text-[#D94848] hover:bg-[#FEE2E2]"
-                    >
-                      C51b (Live toast)
-                    </button>
-                  </div>
                 </div>
               </aside>
             </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import Link from "next/link";
 import React, { useState } from "react";
 import { AuthModal } from "@/components/auth/AuthModal";
 
@@ -153,31 +152,6 @@ export default function LandingPage() {
             IMAGE PLACEHOLDER
           </span>
         </section>
-
-        {/* Subtle Quick Jump Bar for Reviewers */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-[13px] text-[#71717A]">
-          <button
-            type="button"
-            onClick={() => openAuth("signin")}
-            className="underline decoration-dotted underline-offset-4 hover:text-[#18171D]"
-          >
-            Open Auth Flow (3a–3f)
-          </button>
-          <span>·</span>
-          <Link
-            href="/onboarding/website"
-            className="underline decoration-dotted underline-offset-4 hover:text-[#18171D]"
-          >
-            Website Customizer (3g)
-          </Link>
-          <span>·</span>
-          <Link
-            href="/bookings"
-            className="underline decoration-dotted underline-offset-4 hover:text-[#18171D]"
-          >
-            Bookings Dashboard (C0–C51)
-          </Link>
-        </div>
       </main>
 
       <AuthModal
