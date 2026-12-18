@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Creators.app — Creator Login & 1:1 Bookings
 
-## Getting Started
+Frontend implementation of the **Creators.app** creator registration, website customizer, and 1:1 call bookings flows built with Next.js (App Router), TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## Implemented Flows
+
+### 1. Creator Registration & Login (`/`, `/onboarding/website`)
+- **Lo-Fi Landing Page (`/`):** Responsive navigation bar, hero section, and blurred-backdrop authentication triggers (`Sign In`, `Join as a Creator`, `Get Started`).
+- **Auth Modal (`3a`–`3f`):**
+  - Email (`3a`) and Mobile Number (`3a-phone`) toggle with inline validation (`#DB332E`).
+  - Existing account password entry (`3b`), password recovery request & inbox confirmation (`3b-recovery-1`, `3b-recovery-2`), and new account password creation (`3c`) with strength rules.
+  - 6-digit OTP verification (`3e`) with paste support, countdown resend timer, and error state (`000000`).
+  - Profile completion (`3f`) with photo upload, circular zoom/crop modal (`CropPhotoModal`), live `creators.app/<username>` preview, username availability check, and suggestion chips.
+- **Website Preview & Customizer (`/onboarding/website` — `3g`):**
+  - Live interactive desktop creator website preview (`1a`) reacting in real time to 4 color themes (`Purple`, `Charcoal`, `Orange`, `Red`) and 4 font families (`Geist`, `Figtree`, `DM Sans`, `Urbanist`).
+
+### 2. Bookings Dashboard & Availability (`/home`, `/bookings`, `/bookings/availability`)
+- **Persistent App Shell:** Responsive `Creators.app` sidebar (collapsing to a mobile slide-over drawer) with `YOUR WEBSITE`, `OVERVIEW`, `MAIN`, `MORE`, and user profile sections.
+- **First-Time Intro (`C0`) & Active Calls (`C1`):** KPI stat cards, `Brands | Fans` toggle, `NEEDS YOUR RESPONSE` cards, `UPCOMING` schedule, dark `Next call` card, and AI agent summary card.
+- **Request Details & Decline Flows (`C23`, `C36`, `C32`):** Slide-over details drawer, decline modal with reason pills + optional note + booking link toggle, and green refund toast with `Undo`.
+- **Join Window, Live Call & Notifications (`C48`, `C50`, `C49`, `C51`, `C51b`):** 10-minute join window, live call state, call lobby modal, cancel-all confirmation, and floating global call notifications across dashboard pages.
+- **Availability & Pricing (`C5`, `C25`, `C26`, `C26b`, `C27`, `C40`–`C42`):** Weekly hours editor with inline 30-minute time slot picker, Copy Hours popover (detecting matching days), October 2026 range calendar for unavailable days with booked-call conflict warnings, booking rules, pricing tab, and unsaved-changes modals.
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000) to explore the application.
